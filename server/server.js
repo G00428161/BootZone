@@ -42,7 +42,7 @@ app.put('/api/boots/:id', async (req, res) => {
         const updatedBoot = await Boot.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true, runValidators: true }
+     { returnDocument: 'after', runValidators: true }
         );
 
         if (!updatedBoot) {
