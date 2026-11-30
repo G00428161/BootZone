@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import './App.css';
+import Navbar from './components/Navbar';
+import Home from './components/Home';
+import BootList from './components/BootList';
+import BootForm from './components/BootForm';
 
 function App() {
     const navigate = useNavigate();
@@ -109,145 +113,29 @@ navigate('/boots');
 
   return (
     <div>
-      <nav className="navbar">
-    <div className="logo">BOOT<span>ZONE</span></div>
-
-<div className="nav-links">
-    <Link to="/">Home</Link>
-    <Link to="/boots">Football Boots</Link>
-    <Link to="/add">Add Boot</Link>
-</div>
-</nav>
+<Navbar />
 
 <Routes>
-    <Route path="/" element={
-<section className="hero-section">
-    <div className="hero-content">
-        <span className="hero-tag">BUILT FOR THE GAME</span>
-
-        <h1>Find Your Perfect Football Boots.</h1>
-
-        <p>
-            Discover football boots for every player,
-            every surface and every style of play.
-        </p>
-
-   <Link to="/boots" className="hero-button">
-    Explore Boots
-</Link>
-    </div>
-</section>
-    } />
+   <Route path="/" element={<Home />} />
 
 
-
-    <Route path="/add" element={
-        <div>
-      <h2 id="add-boot">
-    {editingId ? 'Edit Football Boot' : 'Add a Football Boot'}
-</h2>
-
-<form onSubmit={handleSubmit}>
-    <input
-        type="text"
-        name="name"
-        placeholder="Boot Name"
-        value={newBoot.name}
-        onChange={handleChange}
-        required
+   <Route path="/add" element={
+    <BootForm
+        editingId={editingId}
+        newBoot={newBoot}
+        handleChange={handleChange}
+        handleSubmit={handleSubmit}
     />
+} />
 
-    <input
-        type="text"
-        name="brand"
-        placeholder="Brand"
-        value={newBoot.brand}
-        onChange={handleChange}
-        required
+
+   <Route path="/boots" element={
+    <BootList
+        boots={boots}
+        handleEdit={handleEdit}
+        handleDelete={handleDelete}
     />
-
-    <input
-        type="number"
-        name="price"
-        placeholder="Price"
-        value={newBoot.price}
-        onChange={handleChange}
-        step="0.01"
-        min="0"
-        required
-    />
-
-    <input
-        type="text"
-        name="surface"
-        placeholder="Surface Type"
-        value={newBoot.surface}
-        onChange={handleChange}
-        required
-    />
-
-    <input
-        type="text"
-        name="colour"
-        placeholder="Colour"
-        value={newBoot.colour}
-        onChange={handleChange}
-    />
-
-    <input
-        type="text"
-        name="image"
-        placeholder="Image URL"
-        value={newBoot.image}
-        onChange={handleChange}
-    />
-
-    <textarea
-        name="description"
-        placeholder="Description"
-        value={newBoot.description}
-        onChange={handleChange}
-    />
-
-   <button type="submit">
-    {editingId ? 'Update Boot' : 'Add Boot'}
-</button>
-</form>
-        </div>
-    } />
-
-
-    <Route path="/boots" element={
-        <div>
-    <h2 id="boots">Football Boots</h2>
-
-<div className="boots-grid">
-      {boots.map(boot => (
-     <div key={boot._id} className="boot-card">
-        {boot.image && (
-    <img
-        src={boot.image}
-        alt={boot.name}
-        className="boot-image"
-    />
-)}
-          <h3>{boot.name}</h3>
-          <p>Brand: {boot.brand}</p>
-          <p>Price: €{boot.price}</p>
-          <p>Surface: {boot.surface}</p>
-          <p>Colour: {boot.colour}</p>
-          <p>{boot.description}</p>
-          <button onClick={() => handleEdit(boot)}>
-    Edit
-</button>
-<button onClick={() => handleDelete(boot._id)}>
-    Delete
-</button>
-        </div>
-       ))}
-        </div>
-        </div>
-    } />
+} />
 </Routes>
     </div>
   );
